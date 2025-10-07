@@ -3,7 +3,7 @@ import { computed, ref } from "vue";
 
 const products = ref([
   { id: 1, name: "Mouse - Logitech MX Master 3S", price: 9220, quantity: 1 },
-  { id: 2, name: "Keyboard - Logitech MX Keys", price: 7990, quantity: 1 },
+  { id: 2, name: "Keyboard - Logitech MX Keys", price: 7990, quantity: 2 },
   {
     id: 3,
     name: "WebCam - Logitech HD Pro Webcam C920",
@@ -13,9 +13,11 @@ const products = ref([
 ]);
 
 const total = computed(() => {
-  return Math.round(
-    products.value.reduce((acc, product) => acc + product.price, 0) / 100,
+  const totalCents = products.value.reduce(
+    (acc, product) => acc + product.price * product.quantity,
+    0
   );
+  return (totalCents / 100).toFixed(2);
 });
 
 function increaseQuantity(product) {
@@ -23,7 +25,11 @@ function increaseQuantity(product) {
 }
 
 function decreaseQuantity(product) {
-  product.quantity -= 1;
+  if(product.quantity <= 0){
+    product.quantity = 0
+  }else{
+    product.quantity -= 1;
+  }
 }
 </script>
 <template>
